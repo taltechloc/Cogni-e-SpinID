@@ -20,7 +20,7 @@ ROOT = HERE.parents[1]
 
 BLUE, ORANGE = "#257de0", "#f47230"          # categorical slots 1 and 2
 INK, MUTED, GRID = "#1f1f1f", "#6b6b6b", "#e3e3e3"
-Z90 = 1.645
+Z = 1.645  # bars: ensemble mean ± 1.645 sd (spread, not a validated interval)
 
 plt.rcParams.update({
     "font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
@@ -76,13 +76,13 @@ def worked_example():
     y = np.arange(len(labels))[::-1]
     ax2.axvline(250, color=MUTED, lw=1, ls=":", zorder=0)
     ax2.text(250, y[0] + 0.7, "target 250 nm", ha="center", fontsize=7, color=MUTED)
-    ax2.errorbar(rec.predicted, y[:-1], xerr=Z90 * rec.predicted_std, fmt="o", color=BLUE, ms=5, lw=1.4,
+    ax2.errorbar(rec.predicted, y[:-1], xerr=Z * rec.predicted_std, fmt="o", color=BLUE, ms=5, lw=1.4,
                  capsize=2.5)
     ax2.plot(orig.predicted, [y[-1]], "s", color=ORANGE, ms=5.5)
-    ax2.text(252, y[-1], "single model:\nno uncertainty estimate", va="center", ha="left",
+    ax2.text(252, y[-1], "single model:\nno spread estimate", va="center", ha="left",
              fontsize=6.5, color=MUTED)
     ax2.set_yticks(y, labels)
-    ax2.set_xlabel("Predicted diameter (nm), 90% interval")
+    ax2.set_xlabel("Predicted diameter (nm), mean ± 1.645 sd of ensemble")
     ax2.set_ylim(-0.7, len(labels) - 0.1)
     ax2.grid(axis="x", color=GRID, lw=0.6)
     ax2.set_title("b  Predicted outcome", loc="left")
