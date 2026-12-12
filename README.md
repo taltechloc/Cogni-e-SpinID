@@ -4,7 +4,7 @@
 [![Docs](https://github.com/taltechloc/cogni-e-spin-inverse-design/actions/workflows/docs.yml/badge.svg)](https://taltechloc.github.io/cogni-e-spin-inverse-design/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Cogni-e-SpinID** (Cogni-e-Spin **I**nverse **D**esign) answers the question *"which process settings give me fibres of a given diameter?"*. It trains a surrogate model on electrospinning experiments and then searches the process space for settings whose predicted diameter matches the target. It is part of the Cogni-e-Spin family of open electrospinning resources, together with the Cogni-e-SpinDB dataset and the [electrospinning-data.org](https://electrospinning-data.org) platform, from which it reads its data.
+**Cogni-e-SpinID** (Cogni-e-Spin **I**nverse **D**esign) answers the question *"which process settings give me fibres of a given diameter?"*. It trains a surrogate model on electrospinning experiments and then searches the process space for settings whose predicted diameter matches the target.
 
 Several different settings usually give the same diameter. So Cogni-e-SpinID returns a **ranked set of distinct recipes**, not a single point. Each recipe comes with its predicted diameter, an uncertainty estimate and its distance from the training data. Lab constraints are supported directly: you can fix a parameter (for example, a solution that is already prepared) or set instrument resolution (for example, 0.5 kV steps).
 

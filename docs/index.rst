@@ -12,10 +12,6 @@ not a single point. Each recipe comes with its predicted diameter, an uncertaint
 estimate and its distance from the training data, and laboratory constraints such as a
 fixed concentration or the resolution of the power supply are respected.
 
-It is part of the Cogni-e-Spin family of open electrospinning resources, together with
-the Cogni-e-SpinDB dataset and the `electrospinning-data.org
-<https://electrospinning-data.org>`_ platform, from which it reads its data.
-
 .. code-block:: bash
 
    pip install git+https://github.com/taltechloc/cogni-e-spin-inverse-design.git

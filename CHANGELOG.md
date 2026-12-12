@@ -17,7 +17,7 @@
 - pytest suite, GitHub Actions CI, ruff, `CITATION.cff`, `paper/run_all.py`.
 
 ### Changed
-- Renamed to **Cogni-e-SpinID**, in line with the Cogni-e-Spin family (Cogni-e-SpinDB, electrospinning-data.org): install `cogni-e-spinid`, import `cogniespinid`, command `cogniespinid`. Version 1.0.0 was installed from source as `eSpinID` (import name `eSpinID`).
+- Renamed to **Cogni-e-SpinID**: install `cogni-e-spinid`, import `cogniespinid`, command `cogniespinid`. Version 1.0.0 was installed from source as `eSpinID` (import name `eSpinID`).
 - Installable `src/` layout with `pyproject.toml`. Study scripts, configs and results moved to `paper/`.
 - All optimizers score candidates through the objective, in batches. PSO evaluation is about 8× faster.
 - Bayesian optimisation and the evaluator use a single thread for their small numerical kernels. On multi-core machines this was 30–60× slower than necessary.
