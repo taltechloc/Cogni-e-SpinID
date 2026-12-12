@@ -25,22 +25,17 @@ Bundled dataset
 ---------------
 
 ``data/ziabari2010_pva.csv`` holds the 96 PVA experiments of Ziabari et al. (2010),
-extracted from release v5 of electrospinning-data.org
+taken from release v5 of Electrospinning-Data.org
 (`doi:10.5281/zenodo.25019659 <https://doi.org/10.5281/zenodo.25019659>`_, CC BY 4.0).
+To regenerate it and the development/test split of the original study (76/20):
 
 .. code-block:: bash
 
-   python scripts/fetch_esd_data.py   # download the latest release, extract the PVA subset
-   python scripts/make_split.py       # development/test split of the original study (76/20)
+   pip install -e ".[data]"
+   python scripts/fetch_esd_data.py   # fetch release v5, extract and check the 96 PVA runs
+   python scripts/make_split.py
 
-electrospinning-data.org
-------------------------
-
-`electrospinning-data.org <https://electrospinning-data.org>`_ is an open,
-community-curated database of electrospinning experiments with versioned, DOI-bearing
-releases. Reading data from a release ties every analysis to a citable dataset
-version. New datasets are best contributed there, so that the whole community can use
-them.
+To fetch other published data, see :doc:`data_utilities`.
 
 Is my dataset suitable?
 -----------------------

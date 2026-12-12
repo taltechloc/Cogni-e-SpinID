@@ -29,6 +29,8 @@ Features
 - **Model check:** cross-validation on unseen settings before design, with a warning
   when the surrogate is too weak to trust.
 - **Seven optimisers** behind one interface: PSO, DE, GA, SA, BO, random and grid search.
+- **Data utilities:** train offline on your own CSV, or fetch a pinned release or subset
+  of Electrospinning-Data.org with a record of its source.
 - **Interfaces:** Python API, command-line tool and JSON-configurable pipelines.
 - **Evaluation tools:** held-out evaluation, hyperparameter tuning and a
   parameter-recovery benchmark.
@@ -41,6 +43,7 @@ Features
    quickstart
    concepts
    data
+   data_utilities
    cli
    optimizers
 

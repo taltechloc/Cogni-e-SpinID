@@ -4,13 +4,15 @@
 
 Both files are extracted from the open electrospinning-data.org database, release v5 (doi:10.5281/zenodo.25019659), licensed under CC BY 4.0. `esd_download_metadata.json` records the release, the download time and the file checksums.
 
-To regenerate them, run this from the repository root:
+To regenerate them, run this from the repository root (needs the `data` extra, `pip install -e ".[data]"`):
 
 ```bash
 python scripts/fetch_esd_data.py --out data
 ```
 
-The full release (`esd_<version>_full.csv`) is downloaded alongside but not tracked.
+The script fetches release v5 with `cogniespinid.data.fetch`, then extracts and checks the 96 Ziabari runs. To fetch other published data, use `cogniespinid fetch`.
+
+The full release (`esd_<version>_full.csv`) and its source record (`esd_<version>_full.csv.source.json`) are downloaded alongside but not tracked.
 
 ## Attribution
 

@@ -17,7 +17,8 @@ Several different settings usually give the same diameter. So Cogni-e-SpinID ret
 - **Constraints:** fixed parameters and per-parameter step sizes.
 - **Evaluation:** held-out evaluation with replicas, t-based and bootstrap confidence intervals, timing and plots; optimiser hyperparameter tuning.
 - **Model check:** cross-validation on unseen settings before design, with a warning when the surrogate is too weak to trust (`cogniespinid.validation`).
-- **Interfaces:** a Python API (`cogniespinid.design`), a command-line tool (`cogniespinid train`, `cogniespinid design`) and JSON-configurable pipelines.
+- **Data:** train offline on your own CSV, or fetch a full release or a subset (by polymer or publication DOI) of [Electrospinning-Data.org](https://electrospinning-data.org), pinned to a release and saved with a record of its source (`cogniespinid.data`).
+- **Interfaces:** a Python API (`cogniespinid.design`), a command-line tool (`cogniespinid train`, `cogniespinid design`, `cogniespinid fetch`) and JSON-configurable pipelines.
 
 ## Installation
 
@@ -27,6 +28,7 @@ Python 3.10 or newer is required.
 git clone https://github.com/taltechloc/Cogni-e-SpinID.git
 cd Cogni-e-SpinID
 pip install -e .                # core package: distribution cogni-e-spinid, import name cogniespinid
+pip install -e ".[data]"        # optional: fetch published data from Electrospinning-Data.org
 pip install -e ".[analysis]"    # optional: SHAP, seaborn and Jupyter for the notebooks
 pip install -e ".[dev]"         # optional: pytest and ruff
 pip install -e ".[docs]"        # optional: build the documentation
@@ -74,9 +76,18 @@ A runnable version is in [`examples/quickstart.py`](examples/quickstart.py).
 The 96 PVA experiments of Ziabari et al. (2010) are included in `data/`. They are extracted from the open [electrospinning-data.org](https://electrospinning-data.org) database (release v5, [doi:10.5281/zenodo.25019659](https://doi.org/10.5281/zenodo.25019659), CC BY 4.0). See [`data/README.md`](data/README.md) for attribution.
 
 ```bash
-python scripts/fetch_esd_data.py   # download the latest release and extract the Ziabari subset
+python scripts/fetch_esd_data.py   # fetch release v5 (needs the [data] extra) and extract the Ziabari subset
 python scripts/make_split.py       # the development/test split of the original study (76/20 rows)
 ```
+
+To fetch other published data (a full release, or the runs of one polymer or one paper) with a record of the release and DOI:
+
+```bash
+cogniespinid fetch --release v5 --doi 10.1007/s11814-009-0309-1 --out ziabari2010.csv --training-table ziabari2010_train.csv
+cogniespinid train --data ziabari2010_train.csv --out ziabari_model.joblib
+```
+
+See [Data utilities](https://taltechloc.github.io/Cogni-e-SpinID/data_utilities.html) for the options, the units of the platform's columns and how to cite fetched data.
 
 | Column | Description |
 |---|---|

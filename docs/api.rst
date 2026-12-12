@@ -23,6 +23,11 @@ Model bundles
 
 .. automodule:: cogniespinid.bundle
 
+Data utilities
+--------------
+
+.. automodule:: cogniespinid.data
+
 Model check
 -----------
 

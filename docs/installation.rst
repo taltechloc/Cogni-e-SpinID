@@ -20,6 +20,7 @@ Use a clone to run the studies, the tests or the notebooks:
    git clone https://github.com/taltechloc/Cogni-e-SpinID.git
    cd Cogni-e-SpinID
    pip install -e .                # core package
+   pip install -e ".[data]"        # optional: fetch published data (see Data utilities)
    pip install -e ".[analysis]"    # optional: SHAP, seaborn and Jupyter for the notebooks
    pip install -e ".[dev]"         # optional: pytest and ruff
    pip install -e ".[docs]"        # optional: build this documentation

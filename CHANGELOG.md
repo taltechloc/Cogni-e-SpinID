@@ -8,11 +8,12 @@
 - Fixed parameters and instrument step sizes as design constraints.
 - `BootstrapEnsemble` (predictive uncertainty for any scikit-learn-compatible regressor) and `RobustObjective` (squared error plus variance and distance-to-data penalties).
 - `ModelBundle`: a trained model saved with its feature names, bounds, training inputs and package versions.
-- Command-line interface: `cogniespinid train`, `cogniespinid design`.
+- Command-line interface: `cogniespinid train`, `cogniespinid design`, `cogniespinid fetch`.
+- `cogniespinid.data` and `cogniespinid fetch`: download a full release or a subset (by polymer or publication DOI) of Electrospinning-Data.org through the platform's official client (optional `data` extra). Releases are chosen as `latest`, a version or a release DOI; `latest` is resolved and recorded. The CSV is saved with a source record (release, DOI, licence, filters, source publications, checksum). `training_table()` reduces it to the training columns. Training on a local CSV is unchanged and needs no network access.
 - `cogniespinid.validation`: cross-validation on unseen settings (replicates kept in one fold). `cogniespinid train` runs it by default, stores the report in the model bundle and warns below R² = 0.5; `cogniespinid design` repeats the warning; `--strict` makes training fail.
 - `paper/extension/screen_datasets.py`: screens the data release for datasets suitable for four-parameter design, single studies and polymers pooled across studies (concentration in wt%), including a leave-one-study-out test.
 - `paper/extension/pan_study.py`: model check, parameter recovery and a worked example on polyacrylonitrile pooled from four studies.
-- Dataset from electrospinning-data.org (release v5, CC BY 4.0), with `scripts/fetch_esd_data.py` and `scripts/make_split.py`; the split reproduces the original held-out set exactly.
+- Dataset from electrospinning-data.org (release v5, CC BY 4.0), with `scripts/fetch_esd_data.py` (built on `cogniespinid.data`; extracts and checks the 96 Ziabari runs) and `scripts/make_split.py`; the split reproduces the original held-out set exactly.
 - Parameter-recovery study and worked example (`paper/extension/`).
 - pytest suite, GitHub Actions CI, ruff, `CITATION.cff`, `paper/run_all.py`.
 

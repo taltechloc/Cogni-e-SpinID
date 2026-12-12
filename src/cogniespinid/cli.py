@@ -1,5 +1,5 @@
 # cli.py
-"""Command-line interface: `cogniespinid train` and `cogniespinid design`."""
+"""Command-line interface: `cogniespinid train`, `cogniespinid design` and `cogniespinid fetch`."""
 
 import argparse
 import sys
@@ -89,6 +89,30 @@ def cmd_design(args):
         print(f"Saved to {args.out}")
 
 
+def cmd_fetch(args):
+    import json
+
+    from cogniespinid.data import fetch, list_releases, training_table
+
+    if args.list:
+        with pd.option_context("display.width", 200):
+            print(list_releases().to_string(index=False))
+        return
+    if not args.out:
+        raise SystemExit("fetch needs --out (or --list)")
+    df = fetch(args.out, release=args.release, polymer=args.polymer, doi=args.doi)
+    with open(f"{args.out}.source.json") as f:
+        rel = json.load(f)["release"]
+    print(f"Saved {len(df)} rows from Electrospinning-Data.org release {rel['version']} "
+          f"(doi:{rel['doi']}, {rel['license']}) to {args.out}; source recorded in {args.out}.source.json")
+    if args.training_table:
+        table = training_table(df)
+        table.to_csv(args.training_table, index=False)
+        d = table.attrs["dropped"]
+        print(f"Saved {len(table)} training rows to {args.training_table} "
+              f"(dropped {d.get('other_concentration_unit', 0)} not in wt%, {d['incomplete']} incomplete)")
+
+
 def build_parser():
     p = argparse.ArgumentParser(prog="cogniespinid", description="Inverse design of electrospinning process parameters.")
     sub = p.add_subparsers(dest="command", required=True)
@@ -121,6 +145,17 @@ def build_parser():
     d.add_argument("--seed", type=int, default=0)
     d.add_argument("--out", help="save recipes to CSV")
     d.set_defaults(func=cmd_design)
+
+    f = sub.add_parser("fetch", help="download published data from Electrospinning-Data.org (needs the [data] extra)")
+    f.add_argument("--out", help="output CSV; the source record is saved as <out>.source.json")
+    f.add_argument("--release", default="latest",
+                   help="'latest', a version such as v5, or a release DOI (default: latest)")
+    f.add_argument("--polymer", help="keep records whose polymer name contains this text")
+    f.add_argument("--doi", help="keep records from the publication with this DOI")
+    f.add_argument("--training-table", metavar="CSV",
+                   help="also save concentration, distance, voltage, flow_rate, diameter (wt%% rows, complete only)")
+    f.add_argument("--list", action="store_true", help="list the published releases and exit")
+    f.set_defaults(func=cmd_fetch)
     return p
 
 

@@ -40,6 +40,7 @@ dependencies = [
 
 [project.optional-dependencies]
 analysis = ["shap>=0.44", "seaborn>=0.13", "jupyter"]
+data = ["electrospinning-data-client>=0.2.0"]
 dev = ["pytest>=8", "ruff>=0.5"]
 docs = ["sphinx>=7.3", "furo", "myst-parser>=3", "sphinx-argparse>=0.5"]
 
