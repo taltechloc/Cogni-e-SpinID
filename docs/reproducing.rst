@@ -26,6 +26,6 @@ Cogni-e-SpinID. Run them from a clone, after ``pip install -e ".[analysis]"``.
      - ``python paper/extension/worked_example.py && python paper/extension/make_figures.py``
 
 The code as published with the original article is tagged
-`v1.0.0 <https://github.com/taltechloc/cogni-e-spin-inverse-design/tree/v1.0.0>`_.
+`v1.0.0 <https://github.com/taltechloc/Cogni-e-SpinID/tree/v1.0.0>`_.
 Later corrections, some of which change optimiser results, are listed in the
 :doc:`changelog`.

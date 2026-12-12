@@ -13,7 +13,7 @@ authors:
     family-names: Pardy
     affiliation: "Thomas Johann Seebeck Department of Electronics, Tallinn University of Technology, Tallinn, Estonia; Department of Electron Devices, Budapest University of Technology and Economics, Budapest, Hungary"
 license: MIT
-repository-code: "https://github.com/taltechloc/cogni-e-spin-inverse-design"
+repository-code: "https://github.com/taltechloc/Cogni-e-SpinID"
 keywords:
   - electrospinning
   - nanofibers

@@ -47,9 +47,9 @@ docs = ["sphinx>=7.3", "furo", "myst-parser>=3", "sphinx-argparse>=0.5"]
 cogniespinid = "cogniespinid.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/taltechloc/cogni-e-spin-inverse-design"
-Documentation = "https://taltechloc.github.io/cogni-e-spin-inverse-design/"
-Issues = "https://github.com/taltechloc/cogni-e-spin-inverse-design/issues"
+Homepage = "https://github.com/taltechloc/Cogni-e-SpinID"
+Documentation = "https://taltechloc.github.io/Cogni-e-SpinID/"
+Issues = "https://github.com/taltechloc/Cogni-e-SpinID/issues"
 "Original article" = "https://doi.org/10.1038/s41598-026-40692-3"
 
 [tool.hatch.build.targets.wheel]

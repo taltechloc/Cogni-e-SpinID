@@ -14,7 +14,7 @@ fixed concentration or the resolution of the power supply are respected.
 
 .. code-block:: bash
 
-   pip install git+https://github.com/taltechloc/cogni-e-spin-inverse-design.git
+   pip install git+https://github.com/taltechloc/Cogni-e-SpinID.git
    cogniespinid train  --data data/dev.csv --out pva_model.joblib
    cogniespinid design --model pva_model.joblib --target 250 --objective ROBUST
 

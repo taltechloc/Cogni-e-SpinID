@@ -9,8 +9,8 @@ Open an issue on GitHub. Include what you ran, what you expected, what happened,
 ## Development setup
 
 ```bash
-git clone https://github.com/taltechloc/cogni-e-spin-inverse-design.git
-cd cogni-e-spin-inverse-design
+git clone https://github.com/taltechloc/Cogni-e-SpinID.git
+cd Cogni-e-SpinID
 pip install -e ".[dev]"
 pytest            # run the test suite
 ruff check src tests scripts

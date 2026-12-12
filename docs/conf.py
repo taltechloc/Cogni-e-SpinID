@@ -47,7 +47,7 @@ html_theme = "furo"
 html_title = f"Cogni-e-SpinID {release}"
 html_static_path = ["_static"]
 html_theme_options = {
-    "source_repository": "https://github.com/taltechloc/cogni-e-spin-inverse-design/",
+    "source_repository": "https://github.com/taltechloc/Cogni-e-SpinID/",
     "source_branch": "main",
     "source_directory": "docs/",
 }

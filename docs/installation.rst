@@ -8,7 +8,7 @@ From GitHub
 
 .. code-block:: bash
 
-   pip install git+https://github.com/taltechloc/cogni-e-spin-inverse-design.git
+   pip install git+https://github.com/taltechloc/Cogni-e-SpinID.git
 
 From a clone
 ------------
@@ -17,8 +17,8 @@ Use a clone to run the studies, the tests or the notebooks:
 
 .. code-block:: bash
 
-   git clone https://github.com/taltechloc/cogni-e-spin-inverse-design.git
-   cd cogni-e-spin-inverse-design
+   git clone https://github.com/taltechloc/Cogni-e-SpinID.git
+   cd Cogni-e-SpinID
    pip install -e .                # core package
    pip install -e ".[analysis]"    # optional: SHAP, seaborn and Jupyter for the notebooks
    pip install -e ".[dev]"         # optional: pytest and ruff
