@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/taltechloc/Cogni-e-SpinID/actions/workflows/ci.yml/badge.svg)](https://github.com/taltechloc/Cogni-e-SpinID/actions/workflows/ci.yml)
 [![Docs](https://github.com/taltechloc/Cogni-e-SpinID/actions/workflows/docs.yml/badge.svg)](https://taltechloc.github.io/Cogni-e-SpinID/)
+[![PyPI](https://img.shields.io/pypi/v/cogni-e-spinid.svg)](https://pypi.org/project/cogni-e-spinid/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/LICENSE)
 
 **Cogni-e-SpinID** (Cogni-e-Spin **I**nverse **D**esign) answers the question *"which process settings give me fibres of a given diameter?"*. It trains a surrogate model on electrospinning experiments and then searches the process space for settings whose predicted diameter matches the target.
@@ -25,9 +26,16 @@ Several different settings usually give the same diameter. So Cogni-e-SpinID ret
 Python 3.10 or newer is required.
 
 ```bash
+pip install cogni-e-spinid              # core package (import name and command: cogniespinid)
+pip install "cogni-e-spinid[data]"      # optional: fetch published data from Electrospinning-Data.org
+```
+
+To run the studies, the tests or the notebooks, install from a clone:
+
+```bash
 git clone https://github.com/taltechloc/Cogni-e-SpinID.git
 cd Cogni-e-SpinID
-pip install -e .                # core package: distribution cogni-e-spinid, import name cogniespinid
+pip install -e .                # core package
 pip install -e ".[data]"        # optional: fetch published data from Electrospinning-Data.org
 pip install -e ".[analysis]"    # optional: SHAP, seaborn and Jupyter for the notebooks
 pip install -e ".[dev]"         # optional: pytest and ruff

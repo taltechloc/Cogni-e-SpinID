@@ -3,8 +3,15 @@ Installation
 
 Cogni-e-SpinID needs Python 3.10 or newer and runs on Linux, macOS and Windows.
 
-From GitHub
------------
+From PyPI
+---------
+
+.. code-block:: bash
+
+   pip install cogni-e-spinid
+   pip install "cogni-e-spinid[data]"   # optional: fetch published data (see Data utilities)
+
+The development version can be installed from GitHub:
 
 .. code-block:: bash
 
