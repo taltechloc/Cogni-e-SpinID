@@ -22,7 +22,7 @@ folder, or fetch it from the command line:
 
 .. code-block:: bash
 
-   curl -LO https://raw.githubusercontent.com/taltechloc/Cogni-e-SpinID/v1.1.1/data/ziabari2010_pva.csv
+   curl -LO https://raw.githubusercontent.com/taltechloc/Cogni-e-SpinID/v1.1.2/data/ziabari2010_pva.csv
 
 To use your own experiments, replace ``ziabari2010_pva.csv`` with your file. To train on
 published data instead, see :doc:`data_utilities`.
