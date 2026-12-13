@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1] - 2026-12-13
+
+### Fixed
+- The `LICENSE` file was empty; it now contains the MIT licence text.
+
+### Changed
+- Continuous integration also runs on macOS and Windows. The installation guide notes that XGBoost needs OpenMP (`brew install libomp`) on macOS.
+
 ## [1.1.0] - 2026-12-13
 
 ### Added
