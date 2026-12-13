@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- README rewritten for first-time users: install from PyPI, a train-and-design example that works without a clone, optional data fetch from Electrospinning-Data.org, and links. Development setup and project layout moved to `CONTRIBUTING.md`; the data split and study scripts to the "Reproducing the studies" page, which now summarises the 1.1.0 corrections. The documentation quick start uses the same example.
+
 ## [1.1.1] - 2026-12-13
 
 ### Fixed

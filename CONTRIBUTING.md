@@ -11,15 +11,36 @@ Open an issue on GitHub. Include what you ran, what you expected, what happened,
 ```bash
 git clone https://github.com/taltechloc/Cogni-e-SpinID.git
 cd Cogni-e-SpinID
-pip install -e ".[dev]"
-pytest            # run the test suite
+pip install -e ".[dev]"         # package plus pytest and ruff
+pytest                          # run the test suite
 ruff check src tests scripts
+```
+
+Optional extras for a clone:
+
+```bash
+pip install -e ".[data]"        # fetch published data from Electrospinning-Data.org
+pip install -e ".[analysis]"    # SHAP, seaborn and Jupyter for the notebooks in paper/
+pip install -e ".[docs]"        # build the documentation: sphinx-build docs docs/_build/html
+```
+
+## Project layout
+
+```
+src/cogniespinid/   the package: models, objectives, optimizers, design API, CLI, evaluation
+data/               example dataset and its attribution
+scripts/            data download and the development/test split of the original study
+paper/              scripts, configs, results and notebooks of the studies (see the
+                    "Reproducing the studies" page of the documentation)
+examples/           runnable examples
+tests/              pytest suite
+docs/               Sphinx documentation
 ```
 
 ## Pull requests
 
 - Base your work on the `dev` branch and keep each pull request focused on one change.
-- Add or update tests for any behaviour you change; `pytest` and `ruff check` must pass (CI runs both on Python 3.10–3.12).
+- Add or update tests for any behaviour you change; `pytest` and `ruff check` must pass (CI runs both on Python 3.10–3.12 on Linux, and on Python 3.12 on macOS and Windows).
 - Use NumPy-style docstrings for public functions and classes.
 - Record user-visible changes in `CHANGELOG.md` under *Unreleased*.
 

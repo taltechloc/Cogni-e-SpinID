@@ -6,8 +6,8 @@ The ``cogniespinid`` command has two subcommands: ``train`` fits and checks a su
 
 .. code-block:: bash
 
-   cogniespinid train --data data/dev.csv --out pva_model.joblib
-   cogniespinid design --model pva_model.joblib --target 250 \
+   cogniespinid train --data ziabari2010_pva.csv --out pva.joblib
+   cogniespinid design --model pva.joblib --target 250 \
        --fix concentration=10 --step distance=0.5 voltage=0.5 flow_rate=0.05 \
        --objective ROBUST --n-recipes 5 --out recipes.csv
 

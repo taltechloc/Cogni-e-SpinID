@@ -8,15 +8,16 @@ settings whose predicted diameter matches the target.
 
 Several different settings usually give the same diameter: the process is
 *equifinal*. Cogni-e-SpinID therefore returns a **ranked set of distinct recipes**,
-not a single point. Each recipe comes with its predicted diameter, an uncertainty
-estimate and its distance from the training data, and laboratory constraints such as a
+not a single point. Each recipe comes with its predicted diameter, the
+bootstrap-ensemble spread of that prediction and its distance from the training data, and laboratory constraints such as a
 fixed concentration or the resolution of the power supply are respected.
 
 .. code-block:: bash
 
-   pip install git+https://github.com/taltechloc/Cogni-e-SpinID.git
-   cogniespinid train  --data data/dev.csv --out pva_model.joblib
-   cogniespinid design --model pva_model.joblib --target 250 --objective ROBUST
+   pip install cogni-e-spinid
+   curl -LO https://raw.githubusercontent.com/taltechloc/Cogni-e-SpinID/v1.1.1/data/ziabari2010_pva.csv
+   cogniespinid train  --data ziabari2010_pva.csv --out pva.joblib
+   cogniespinid design --model pva.joblib --target 250 --objective ROBUST
 
 Features
 --------

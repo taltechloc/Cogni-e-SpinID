@@ -2,29 +2,37 @@ Quick start
 ===========
 
 This example designs recipes for 250 nm poly(vinyl alcohol) (PVA) fibres from the 96
-experiments of Ziabari et al. (2010) that ship with the repository.
+experiments of Ziabari et al. (2010) included in the repository. It works from a plain
+``pip install cogni-e-spinid``.
 
-Prepare the data
-----------------
+Get the data
+------------
+
+Training data is a CSV file with one row per experiment, the process parameters as
+columns and the measured output as a ``diameter`` column (see :doc:`data`). Download
+the example table, or use your own:
 
 .. code-block:: bash
 
-   python scripts/make_split.py    # writes data/dev.csv (76 rows) and data/test.csv (20 rows)
+   curl -LO https://raw.githubusercontent.com/taltechloc/Cogni-e-SpinID/v1.1.1/data/ziabari2010_pva.csv
+
+To work with the development/test split of the original study instead, see
+:doc:`reproducing`.
 
 Command line
 ------------
 
 .. code-block:: bash
 
-   cogniespinid train --data data/dev.csv --out pva_model.joblib
-   cogniespinid design --model pva_model.joblib --target 250 \
+   cogniespinid train --data ziabari2010_pva.csv --out pva.joblib
+   cogniespinid design --model pva.joblib --target 250 \
        --fix concentration=10 --step distance=0.5 voltage=0.5 flow_rate=0.05 \
        --objective ROBUST --n-recipes 5 --out recipes.csv
 
 ``train`` fits a bootstrap ensemble of 20 XGBoost models and saves it, with its feature
 names, search bounds and training inputs, as a :class:`~cogniespinid.bundle.ModelBundle`.
-Before saving, it runs the :ref:`model check <model-check>`; on ``data/dev.csv`` the
-cross-validated R² is 0.89.
+Before saving, it runs the :ref:`model check <model-check>`; on these 96 runs the
+cross-validated R² is 0.92.
 
 ``design`` holds the concentration at 10 wt%, snaps distance, voltage and flow rate to
 the resolution of the instrument, and prints five distinct recipes.
@@ -38,8 +46,8 @@ Python
    from xgboost import XGBRegressor
    from cogniespinid import BootstrapEnsemble, design
 
-   dev = pd.read_csv("data/dev.csv")
-   X, y = dev.drop(columns="diameter"), dev["diameter"]
+   data = pd.read_csv("ziabari2010_pva.csv")
+   X, y = data.drop(columns="diameter"), data["diameter"]
    model = BootstrapEnsemble(
        XGBRegressor(n_estimators=200, learning_rate=0.05, max_depth=3, subsample=0.8),
        n_members=20,
@@ -66,7 +74,7 @@ Column             Meaning
 parameters         one column per process parameter, in model input order
 ``predicted``      predicted output (ensemble mean)
 ``abs_error``      ``|predicted - target|``
-``predicted_std``  spread across ensemble members (NaN for a single model)
+``predicted_std``  bootstrap-ensemble spread (NaN for a single model)
 ``data_distance``  distance to the nearest training point, each parameter scaled to
                    [0, 1] over the search bounds (NaN without reference data)
 =================  ==================================================================
@@ -74,7 +82,8 @@ parameters         one column per process parameter, in model input order
 ``recipes.attrs`` holds the target, the tolerance used, and the number of candidates
 evaluated and within tolerance.
 
-A complete script is in the repository:
+A complete script, which uses the development split of the original study, is in the
+repository:
 
 .. literalinclude:: ../examples/quickstart.py
    :language: python

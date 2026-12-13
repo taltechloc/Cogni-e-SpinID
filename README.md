@@ -5,131 +5,86 @@
 [![PyPI](https://img.shields.io/pypi/v/cogni-e-spinid.svg)](https://pypi.org/project/cogni-e-spinid/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/LICENSE)
 
-**Cogni-e-SpinID** (Cogni-e-Spin **I**nverse **D**esign) answers the question *"which process settings give me fibres of a given diameter?"*. It trains a surrogate model on electrospinning experiments and then searches the process space for settings whose predicted diameter matches the target.
+**Cogni-e-SpinID** (Cogni-e-Spin **I**nverse **D**esign) answers the question *"which process settings give me fibres of a given diameter?"*. It trains a surrogate model on your electrospinning experiments and searches the process space for settings whose predicted diameter matches the target.
 
-Several different settings usually give the same diameter. So Cogni-e-SpinID returns a **ranked set of distinct recipes**, not a single point. Each recipe comes with its predicted diameter, an uncertainty estimate and its distance from the training data. Lab constraints are supported directly: you can fix a parameter (for example, a solution that is already prepared) or set instrument resolution (for example, 0.5 kV steps).
+Several different settings usually give the same diameter, so Cogni-e-SpinID returns a **ranked set of distinct recipes**, not a single point. Each recipe comes with its predicted diameter, the bootstrap-ensemble spread of that prediction and its distance from the training data. You can fix a parameter (for example, a solution that is already prepared) and set instrument resolution (for example, 0.5 kV steps).
 
-## Features
-
-- **Surrogates:** XGBoost, any scikit-learn-compatible regressor, or a bootstrap ensemble that adds predictive uncertainty.
-- **Seven optimisers behind one interface:** particle swarm (PSO), differential evolution (DE), genetic algorithm (GA), simulated annealing (SA), Bayesian optimisation (BO), random search and grid search.
-- **Objectives:** squared error to the target, or a robust objective that also penalises predictive variance and distance from the training data.
-- **Recipe sets:** every candidate evaluated is archived. Recipes within a tolerance of the target are kept, and the most mutually different ones are returned.
-- **Constraints:** fixed parameters and per-parameter step sizes.
-- **Evaluation:** held-out evaluation with replicas, t-based and bootstrap confidence intervals, timing and plots; optimiser hyperparameter tuning.
-- **Model check:** cross-validation on unseen settings before design, with a warning when the surrogate is too weak to trust (`cogniespinid.validation`).
-- **Data:** train offline on your own CSV, or fetch a full release or a subset (by polymer or publication DOI) of [Electrospinning-Data.org](https://electrospinning-data.org), pinned to a release and saved with a record of its source (`cogniespinid.data`).
-- **Interfaces:** a Python API (`cogniespinid.design`), a command-line tool (`cogniespinid train`, `cogniespinid design`, `cogniespinid fetch`) and JSON-configurable pipelines.
-
-## Installation
-
-Python 3.10 or newer is required.
+## Install
 
 ```bash
-pip install cogni-e-spinid              # core package (import name and command: cogniespinid)
-pip install "cogni-e-spinid[data]"      # optional: fetch published data from Electrospinning-Data.org
+pip install cogni-e-spinid
 ```
 
-On macOS, XGBoost also needs OpenMP: `brew install libomp`.
+Python 3.10 or newer. The import name and the command are both `cogniespinid`. On macOS, XGBoost also needs OpenMP: `brew install libomp`.
 
-To run the studies, the tests or the notebooks, install from a clone:
+## Your first recipe
+
+Training data is a CSV file with one row per experiment: the process parameters as columns and the measured output as a `diameter` column. Any parameter columns work; the example uses `concentration` (wt%), `distance` (cm), `voltage` (kV) and `flow_rate` (mL/h). To try it without your own data, download the 96 PVA experiments of Ziabari et al. (2010) included in the repository:
 
 ```bash
-git clone https://github.com/taltechloc/Cogni-e-SpinID.git
-cd Cogni-e-SpinID
-pip install -e .                # core package
-pip install -e ".[data]"        # optional: fetch published data from Electrospinning-Data.org
-pip install -e ".[analysis]"    # optional: SHAP, seaborn and Jupyter for the notebooks
-pip install -e ".[dev]"         # optional: pytest and ruff
-pip install -e ".[docs]"        # optional: build the documentation
+curl -LO https://raw.githubusercontent.com/taltechloc/Cogni-e-SpinID/v1.1.1/data/ziabari2010_pva.csv
 ```
 
-**Documentation:** https://taltechloc.github.io/Cogni-e-SpinID/
-
-## Quick start
-
-### Command line
+Train a model, then ask for five recipes for 250 nm fibres at a fixed concentration of 10 wt%, on an instrument with 0.5 cm, 0.5 kV and 0.05 mL/h resolution:
 
 ```bash
-python scripts/make_split.py                                    # data/dev.csv and data/test.csv
-cogniespinid train --data data/dev.csv --out pva_model.joblib        # bootstrap ensemble of 20 XGBoost models
-cogniespinid design --model pva_model.joblib --target 250 \
-    --fix concentration=10 --step distance=0.5 voltage=0.5 flow_rate=0.05 \
-    --objective ROBUST --n-recipes 5 --out recipes.csv
+cogniespinid train --data ziabari2010_pva.csv --out pva.joblib
+cogniespinid design --model pva.joblib --target 250 --fix concentration=10 \
+    --step distance=0.5 voltage=0.5 flow_rate=0.05 --objective ROBUST --out recipes.csv
 ```
 
-`cogniespinid train` first checks whether the model can predict settings it has not seen. It runs 5-fold cross-validation, keeping replicate runs of the same settings in one fold, and prints R² and MAE. Below R² = 0.5 (`--min-r2`) it warns that designed recipes are not trustworthy, and `cogniespinid design` repeats the warning; `--strict` makes training fail instead. On `data/dev.csv` the check gives R² = 0.89.
+`train` fits a bootstrap ensemble of 20 XGBoost models and first checks whether it can predict settings it has not seen (5-fold cross-validation; R² = 0.92 on this data). Below R² = 0.5 it warns that recipes are not trustworthy. `design` prints the recipes, best first, and saves them to `recipes.csv`:
 
-### Python
+| Column | Meaning |
+|---|---|
+| parameter columns | the recipe |
+| `predicted` | predicted diameter (ensemble mean) |
+| `abs_error` | distance of the prediction from the target |
+| `predicted_std` | bootstrap-ensemble spread of the prediction |
+| `data_distance` | distance to the nearest training experiment (0 = an experiment already run) |
+
+The `ROBUST` objective prefers recipes on which the ensemble agrees and that lie close to your data. The same in Python:
 
 ```python
 import pandas as pd
 from xgboost import XGBRegressor
 from cogniespinid import BootstrapEnsemble, design
 
-dev = pd.read_csv("data/dev.csv")
-X, y = dev.drop(columns="diameter"), dev["diameter"]
+data = pd.read_csv("ziabari2010_pva.csv")
+X, y = data.drop(columns="diameter"), data["diameter"]
 model = BootstrapEnsemble(XGBRegressor(n_estimators=200, learning_rate=0.05, max_depth=3, subsample=0.8),
                           n_members=20).fit(X.values, y.values)
 
 recipes = design(model, target=250, bounds=X, fixed={"concentration": 10},
                  steps={"distance": 0.5, "voltage": 0.5, "flow_rate": 0.05},
-                 objective="ROBUST", objective_params={"uncertainty_weight": 1.0, "domain_weight": 100.0},
-                 reference_X=X.values, n_recipes=5)
-print(recipes)   # parameters, predicted, abs_error, predicted_std, data_distance
+                 objective="ROBUST", reference_X=X.values, n_recipes=5)
+print(recipes.to_string())
 ```
 
-A runnable version is in [`examples/quickstart.py`](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/examples/quickstart.py).
+## Optional: train on published data
 
-## Data
-
-The 96 PVA experiments of Ziabari et al. (2010) are included in `data/`. They are extracted from the open [electrospinning-data.org](https://electrospinning-data.org) database (release v5, [doi:10.5281/zenodo.25019659](https://doi.org/10.5281/zenodo.25019659), CC BY 4.0). See [`data/README.md`](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/data/README.md) for attribution.
+With the `data` extra, `cogniespinid fetch` downloads experiments from [Electrospinning-Data.org](https://electrospinning-data.org), pinned to a release, and saves a record of the release, DOI and licence next to the CSV:
 
 ```bash
-python scripts/fetch_esd_data.py   # fetch release v5 (needs the [data] extra) and extract the Ziabari subset
-python scripts/make_split.py       # the development/test split of the original study (76/20 rows)
+pip install "cogni-e-spinid[data]"
+cogniespinid fetch --list                                   # published releases
+cogniespinid fetch --release v5 --doi 10.1007/s11814-009-0309-1 \
+    --out ziabari2010.csv --training-table ziabari2010_train.csv
+cogniespinid train --data ziabari2010_train.csv --out ziabari.joblib
 ```
 
-To fetch other published data (a full release, or the runs of one polymer or one paper) with a record of the release and DOI:
+`--doi` selects the runs of one publication and `--polymer PAN` those of one polymer. `--training-table` keeps the four process parameters and the diameter, in the units shown above. See [Data utilities](https://taltechloc.github.io/Cogni-e-SpinID/data_utilities.html) for all options and how to cite fetched data.
 
-```bash
-cogniespinid fetch --release v5 --doi 10.1007/s11814-009-0309-1 --out ziabari2010.csv --training-table ziabari2010_train.csv
-cogniespinid train --data ziabari2010_train.csv --out ziabari_model.joblib
-```
+## Learn more
 
-See [Data utilities](https://taltechloc.github.io/Cogni-e-SpinID/data_utilities.html) for the options, the units of the platform's columns and how to cite fetched data.
+- [Documentation](https://taltechloc.github.io/Cogni-e-SpinID/): [quick start](https://taltechloc.github.io/Cogni-e-SpinID/quickstart.html), [concepts](https://taltechloc.github.io/Cogni-e-SpinID/concepts.html), [command line](https://taltechloc.github.io/Cogni-e-SpinID/cli.html) and [optimisers](https://taltechloc.github.io/Cogni-e-SpinID/optimizers.html)
+- [API reference](https://taltechloc.github.io/Cogni-e-SpinID/api.html)
+- [Reproducing the studies](https://taltechloc.github.io/Cogni-e-SpinID/reproducing.html) of the paper, and the [changelog](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/CONTRIBUTING.md): development install, project layout and tests
 
-| Column | Description |
-|---|---|
-| `concentration` | solution concentration (wt%) |
-| `distance` | tip-to-collector distance (cm) |
-| `voltage` | applied voltage (kV) |
-| `flow_rate` | feed rate (mL/h) |
-| `diameter` | average fibre diameter (nm), the target |
+## Data and attribution
 
-## Reproducing the studies
-
-| What | How |
-|---|---|
-| Held-out evaluation of all seven optimisers | `python paper/run_all.py` (results in `paper/<optimizer>/`) |
-| Optimiser hyperparameter tuning | `cd paper/pso && python pso_parameter_tuning.py` (likewise for the others) |
-| EDA, regressor benchmark, SHAP | notebooks in `paper/` (needs the `[analysis]` extra) |
-| Parameter-recovery study | `python paper/extension/recovery_study.py && python paper/extension/analyze_recovery.py` |
-| Screening the data release for further datasets | `python paper/extension/screen_datasets.py` |
-| Second polymer system (PAN, four studies): model check, recovery, worked example | `python paper/extension/pan_study.py` |
-| Worked example and figures | `python paper/extension/worked_example.py && python paper/extension/make_figures.py` |
-
-The code as published with the original article is tagged [`v1.0.0`](https://github.com/taltechloc/Cogni-e-SpinID/tree/v1.0.0). See [`CHANGELOG.md`](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/CHANGELOG.md) for later corrections, which change some of the optimiser results.
-
-## Project layout
-
-```
-src/cogniespinid/        the package: models, objectives, optimizers, design API, CLI, evaluation
-data/               dataset and attribution
-scripts/            data download and train/test split
-paper/              scripts, configs, results and notebooks of the studies
-tests/              pytest suite
-```
+The example data are the 96 PVA experiments of Ziabari et al. (2010), *Korean J. Chem. Eng.* 27, 340–354, [doi:10.1007/s11814-009-0309-1](https://doi.org/10.1007/s11814-009-0309-1), extracted from the open [Electrospinning-Data.org](https://electrospinning-data.org) database (release v5, [doi:10.5281/zenodo.25019659](https://doi.org/10.5281/zenodo.25019659), CC BY 4.0). See [`data/README.md`](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/data/README.md).
 
 ## Citation
 
@@ -137,12 +92,8 @@ If you use Cogni-e-SpinID, please cite:
 
 Mahdian, M., Ender, F. & Pardy, T. A surrogate-based inverse design framework for targeted diameter control of electrospun nanofibers. *Scientific Reports* 16, 11034 (2026). https://doi.org/10.1038/s41598-026-40692-3
 
-Machine-readable metadata are in [`CITATION.cff`](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/CITATION.cff).
-
-## Contributing
-
-Bug reports and pull requests are welcome; see [`CONTRIBUTING.md`](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/CONTRIBUTING.md).
+Machine-readable metadata are in [`CITATION.cff`](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/CITATION.cff); see also [Citing](https://taltechloc.github.io/Cogni-e-SpinID/citing.html).
 
 ## Authors and funding
 
-Mehrab Mahdian, Ferenc Ender and Tamas Pardy. Funded by the Estonian Research Council (grant PSG897).
+Mehrab Mahdian, Ferenc Ender and Tamas Pardy. Funded by the Estonian Research Council (grant PSG897). MIT licence.
