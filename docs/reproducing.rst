@@ -2,12 +2,12 @@ Reproducing the studies
 =======================
 
 The repository contains the scripts, configurations and results of the studies built on
-Cogni-e-SpinID. Run them from a checkout of release v1.1.1, the version described in the
+Cogni-e-SpinID. Run them from a checkout of release v1.1.2, the version described in the
 software paper:
 
 .. code-block:: bash
 
-   git clone --branch v1.1.1 https://github.com/taltechloc/Cogni-e-SpinID.git
+   git clone --branch v1.1.2 https://github.com/taltechloc/Cogni-e-SpinID.git
    cd Cogni-e-SpinID
    pip install -e ".[analysis,data]"
 

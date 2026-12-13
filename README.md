@@ -22,7 +22,7 @@ Python 3.10 or newer. The import name and the command are both `cogniespinid`. O
 Training data is a CSV file with one row per experiment: the process parameters as columns and the measured output as a `diameter` column. Any parameter columns work; the example uses `concentration` (wt%), `distance` (cm), `voltage` (kV) and `flow_rate` (mL/h). To try it without your own data, download the 96 PVA experiments of Ziabari et al. (2010) included in the repository:
 
 ```bash
-curl -LO https://raw.githubusercontent.com/taltechloc/Cogni-e-SpinID/v1.1.1/data/ziabari2010_pva.csv
+curl -LO https://raw.githubusercontent.com/taltechloc/Cogni-e-SpinID/v1.1.2/data/ziabari2010_pva.csv
 ```
 
 Train a model, then ask for five recipes for 250 nm fibres at a fixed concentration of 10 wt%, on an instrument with 0.5 cm, 0.5 kV and 0.05 mL/h resolution:
