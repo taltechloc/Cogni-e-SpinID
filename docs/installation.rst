@@ -11,6 +11,8 @@ From PyPI
    pip install cogni-e-spinid
    pip install "cogni-e-spinid[data]"   # optional: fetch published data (see Data utilities)
 
+On macOS, XGBoost needs the OpenMP runtime: install it once with ``brew install libomp``.
+
 The development version can be installed from GitHub:
 
 .. code-block:: bash
