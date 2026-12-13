@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/taltechloc/Cogni-e-SpinID/actions/workflows/ci.yml/badge.svg)](https://github.com/taltechloc/Cogni-e-SpinID/actions/workflows/ci.yml)
 [![Docs](https://github.com/taltechloc/Cogni-e-SpinID/actions/workflows/docs.yml/badge.svg)](https://taltechloc.github.io/Cogni-e-SpinID/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/LICENSE)
 
 **Cogni-e-SpinID** (Cogni-e-Spin **I**nverse **D**esign) answers the question *"which process settings give me fibres of a given diameter?"*. It trains a surrogate model on electrospinning experiments and then searches the process space for settings whose predicted diameter matches the target.
 
@@ -69,11 +69,11 @@ recipes = design(model, target=250, bounds=X, fixed={"concentration": 10},
 print(recipes)   # parameters, predicted, abs_error, predicted_std, data_distance
 ```
 
-A runnable version is in [`examples/quickstart.py`](examples/quickstart.py).
+A runnable version is in [`examples/quickstart.py`](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/examples/quickstart.py).
 
 ## Data
 
-The 96 PVA experiments of Ziabari et al. (2010) are included in `data/`. They are extracted from the open [electrospinning-data.org](https://electrospinning-data.org) database (release v5, [doi:10.5281/zenodo.25019659](https://doi.org/10.5281/zenodo.25019659), CC BY 4.0). See [`data/README.md`](data/README.md) for attribution.
+The 96 PVA experiments of Ziabari et al. (2010) are included in `data/`. They are extracted from the open [electrospinning-data.org](https://electrospinning-data.org) database (release v5, [doi:10.5281/zenodo.25019659](https://doi.org/10.5281/zenodo.25019659), CC BY 4.0). See [`data/README.md`](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/data/README.md) for attribution.
 
 ```bash
 python scripts/fetch_esd_data.py   # fetch release v5 (needs the [data] extra) and extract the Ziabari subset
@@ -109,7 +109,7 @@ See [Data utilities](https://taltechloc.github.io/Cogni-e-SpinID/data_utilities.
 | Second polymer system (PAN, four studies): model check, recovery, worked example | `python paper/extension/pan_study.py` |
 | Worked example and figures | `python paper/extension/worked_example.py && python paper/extension/make_figures.py` |
 
-The code as published with the original article is tagged [`v1.0.0`](https://github.com/taltechloc/Cogni-e-SpinID/tree/v1.0.0). See [`CHANGELOG.md`](CHANGELOG.md) for later corrections, which change some of the optimiser results.
+The code as published with the original article is tagged [`v1.0.0`](https://github.com/taltechloc/Cogni-e-SpinID/tree/v1.0.0). See [`CHANGELOG.md`](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/CHANGELOG.md) for later corrections, which change some of the optimiser results.
 
 ## Project layout
 
@@ -127,11 +127,11 @@ If you use Cogni-e-SpinID, please cite:
 
 Mahdian, M., Ender, F. & Pardy, T. A surrogate-based inverse design framework for targeted diameter control of electrospun nanofibers. *Scientific Reports* 16, 11034 (2026). https://doi.org/10.1038/s41598-026-40692-3
 
-Machine-readable metadata are in [`CITATION.cff`](CITATION.cff).
+Machine-readable metadata are in [`CITATION.cff`](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/CITATION.cff).
 
 ## Contributing
 
-Bug reports and pull requests are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Bug reports and pull requests are welcome; see [`CONTRIBUTING.md`](https://github.com/taltechloc/Cogni-e-SpinID/blob/main/CONTRIBUTING.md).
 
 ## Authors and funding
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] (1.1.0)
+## [1.1.0] - 2026-12-13
 
 ### Added
 - Sphinx documentation (user guide, CLI and API reference), built in CI and published at https://taltechloc.github.io/Cogni-e-SpinID/.

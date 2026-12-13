@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the article below."
 title: "Cogni-e-SpinID: inverse design of electrospinning process parameters"
 type: software
+version: "1.1.0"
+date-released: "2026-12-13"
 authors:
   - given-names: Mehrab
     family-names: Mahdian
