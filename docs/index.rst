@@ -9,23 +9,29 @@ settings whose predicted diameter matches the target.
 Several different settings usually give the same diameter: the process is
 *equifinal*. Cogni-e-SpinID therefore returns a **ranked set of distinct recipes**,
 not a single point. Each recipe comes with its predicted diameter, the
-bootstrap-ensemble spread of that prediction and its distance from the training data, and laboratory constraints such as a
-fixed concentration or the resolution of the power supply are respected.
+bootstrap-ensemble spread of that prediction and its distance from the training data.
+Laboratory constraints such as a fixed concentration or the resolution of the power
+supply are respected.
 
 .. code-block:: bash
 
    pip install cogni-e-spinid
-   curl -LO https://raw.githubusercontent.com/taltechloc/Cogni-e-SpinID/v1.1.1/data/ziabari2010_pva.csv
-   cogniespinid train  --data ziabari2010_pva.csv --out pva.joblib
-   cogniespinid design --model pva.joblib --target 250 --objective ROBUST
+
+Get started
+-----------
+
+- :doc:`quickstart`: train on a CSV of your experiments and generate your first recipes,
+  with a ready-to-download example dataset.
+- :doc:`Fetch published data <data_utilities>`: download experiments from
+  Electrospinning-Data.org, pinned to a release, and train on them.
 
 Features
 --------
 
 - **Recipe sets:** multi-start search that returns distinct recipes within a tolerance
   of the target.
-- **Uncertainty-aware design:** a bootstrap ensemble gives a predictive spread; the
-  ``ROBUST`` objective penalises uncertain recipes and recipes far from the data.
+- **Uncertainty-aware design:** each recipe reports its bootstrap-ensemble spread; the
+  ``ROBUST`` objective penalises recipes with a large spread and recipes far from the data.
 - **Laboratory constraints:** fixed parameters and instrument resolution.
 - **Model check:** cross-validation on unseen settings before design, with a warning
   when the surrogate is too weak to trust.
@@ -37,7 +43,7 @@ Features
   parameter-recovery benchmark.
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
    :caption: User guide
 
    installation
@@ -49,7 +55,7 @@ Features
    optimizers
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
    :caption: Reference
 
    api

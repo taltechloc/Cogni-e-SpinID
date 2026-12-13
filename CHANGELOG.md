@@ -4,6 +4,7 @@
 
 ### Changed
 - README rewritten for first-time users: install from PyPI, a train-and-design example that works without a clone, optional data fetch from Electrospinning-Data.org, and links. Development setup and project layout moved to `CONTRIBUTING.md`; the data split and study scripts to the "Reproducing the studies" page, which now summarises the 1.1.0 corrections. The documentation quick start uses the same example.
+- Documentation: the homepage installs from PyPI and links to the quick start and to fetching published data, with top-level navigation only. The quick start runs from a plain PyPI install, links to the required columns and units, and offers the example CSV as a download. The worked example of the paper, pinned to v1.1.1 with its 5 nm tolerance, moved to "Reproducing the studies" and reproduces the paper's recipe table.
 
 ## [1.1.1] - 2026-12-13
 

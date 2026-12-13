@@ -1,23 +1,31 @@
 Quick start
 ===========
 
-This example designs recipes for 250 nm poly(vinyl alcohol) (PVA) fibres from the 96
-experiments of Ziabari et al. (2010) included in the repository. It works from a plain
-``pip install cogni-e-spinid``.
+This example trains a model on a local CSV file and designs recipes for 250 nm
+poly(vinyl alcohol) (PVA) fibres. It needs nothing but the package:
+
+.. code-block:: bash
+
+   pip install cogni-e-spinid
 
 Get the data
 ------------
 
-Training data is a CSV file with one row per experiment, the process parameters as
-columns and the measured output as a ``diameter`` column (see :doc:`data`). Download
-the example table, or use your own:
+Training data is a CSV file with one row per experiment: one column per process
+parameter and the measured diameter in a ``diameter`` column. See
+:ref:`required columns and units <data-format>`.
+
+To try it immediately, download the example dataset, the 96 PVA experiments of
+Ziabari et al. (2010) from Electrospinning-Data.org (release v5, CC BY 4.0):
+:download:`ziabari2010_pva.csv <../data/ziabari2010_pva.csv>`. Save it in your working
+folder, or fetch it from the command line:
 
 .. code-block:: bash
 
    curl -LO https://raw.githubusercontent.com/taltechloc/Cogni-e-SpinID/v1.1.1/data/ziabari2010_pva.csv
 
-To work with the development/test split of the original study instead, see
-:doc:`reproducing`.
+To use your own experiments, replace ``ziabari2010_pva.csv`` with your file. To train on
+published data instead, see :doc:`data_utilities`.
 
 Command line
 ------------
@@ -82,9 +90,9 @@ parameters         one column per process parameter, in model input order
 ``recipes.attrs`` holds the target, the tolerance used, and the number of candidates
 evaluated and within tolerance.
 
-A complete script, which uses the development split of the original study, is in the
-repository:
+Next steps
+----------
 
-.. literalinclude:: ../examples/quickstart.py
-   :language: python
-   :caption: examples/quickstart.py
+- :doc:`concepts`: what the objectives, the model check and the recipe columns mean.
+- :doc:`data_utilities`: fetch published experiments from Electrospinning-Data.org.
+- :doc:`reproducing`: the worked example of the paper, pinned to its release.
