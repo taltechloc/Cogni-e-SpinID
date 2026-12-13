@@ -1,0 +1,45 @@
+{
+  "global": {
+    "seed": 42
+  },
+  "dataset": {
+    "file_path": "../../data/test.csv",
+    "file_type": "csv",
+    "target_column": "diameter"
+  },
+  "design_space": {
+    "file_path": "../../data/dev.csv",
+    "file_type": "csv",
+    "target_column": "diameter"
+  },
+  "model": {
+    "type": "XGBoostSurrogate",
+    "params": {
+      "n_estimators": 200,
+      "colsample_bytree": 1.0,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "subsample": 0.8,
+      "random_state": 42
+    }
+  },
+  "pipeline": {
+    "boundaries": {
+      "method": "minmax"
+    },
+    "objective": {
+      "type": "SURROGATE"
+    },
+    "optimizer": {
+      "optimizer_type": "PSO",
+      "n_iter": 50,
+      "n_particles": 50,
+      "w_max": 0.9,
+      "w_min": 0.3,
+      "c1": 1.5,
+      "c2": 1.5,
+      "max_velocity": 0.3,
+      "early_stop_patience": 20
+    }
+  }
+}

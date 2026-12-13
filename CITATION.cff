@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "Cogni-e-SpinID: inverse design of electrospinning process parameters"
+type: software
+version: "1.1.0"
+date-released: "2026-12-13"
+authors:
+  - given-names: Mehrab
+    family-names: Mahdian
+    affiliation: "Thomas Johann Seebeck Department of Electronics, Tallinn University of Technology, Tallinn, Estonia"
+  - given-names: Ferenc
+    family-names: Ender
+    affiliation: "Department of Electron Devices, Budapest University of Technology and Economics, Budapest, Hungary"
+  - given-names: Tamas
+    family-names: Pardy
+    affiliation: "Thomas Johann Seebeck Department of Electronics, Tallinn University of Technology, Tallinn, Estonia; Department of Electron Devices, Budapest University of Technology and Economics, Budapest, Hungary"
+license: MIT
+repository-code: "https://github.com/taltechloc/Cogni-e-SpinID"
+keywords:
+  - electrospinning
+  - nanofibers
+  - inverse design
+  - surrogate model
+  - optimization
+preferred-citation:
+  type: article
+  title: "A surrogate-based inverse design framework for targeted diameter control of electrospun nanofibers"
+  authors:
+    - given-names: Mehrab
+      family-names: Mahdian
+      affiliation: "Thomas Johann Seebeck Department of Electronics, Tallinn University of Technology, Tallinn, Estonia"
+    - given-names: Ferenc
+      family-names: Ender
+      affiliation: "Department of Electron Devices, Budapest University of Technology and Economics, Budapest, Hungary"
+    - given-names: Tamas
+      family-names: Pardy
+      affiliation: "Thomas Johann Seebeck Department of Electronics, Tallinn University of Technology, Tallinn, Estonia; Department of Electron Devices, Budapest University of Technology and Economics, Budapest, Hungary"
+  journal: "Scientific Reports"
+  volume: 16
+  issue: 1
+  start: 11034
+  year: 2026
+  doi: "10.1038/s41598-026-40692-3"
