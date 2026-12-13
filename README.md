@@ -30,6 +30,8 @@ pip install cogni-e-spinid              # core package (import name and command:
 pip install "cogni-e-spinid[data]"      # optional: fetch published data from Electrospinning-Data.org
 ```
 
+On macOS, XGBoost also needs OpenMP: `brew install libomp`.
+
 To run the studies, the tests or the notebooks, install from a clone:
 
 ```bash
